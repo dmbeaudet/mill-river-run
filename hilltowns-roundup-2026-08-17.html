@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mill River Run — Hilltowns Weekly</title>
+<style>
+  :root{
+    --navy:#0a2a5e; --navy2:#123c7d; --red:#c8102e; --ink:#1a1a1a;
+    --paper:#f7f5f0; --line:#d9d4c8; --muted:#6a6459;
+    --gov:#e8f0fb; --gov-b:#1f5fbf;
+    --dev:#eef7ee; --dev-b:#2e8b45;
+    --safety:#fdecec; --safety-b:#c8102e;
+    --alert:#fff6e6; --alert-b:#e08a00;
+    --culture:#f3ecfb; --culture-b:#7a3fc0;
+    --civic:#eafaf7; --civic-b:#118a86;
+    --faith:#f5f1e8; --faith-b:#9a7b2e;
+    --events:#eef3f9; --events-b:#37567d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.5;}
+  a{color:var(--navy2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* Masthead */
+  .masthead{background:var(--navy);color:#fff;text-align:center;
+    border-bottom:6px double #fff;padding:14px 12px 10px}
+  .masthead .kicker{font-family:Arial,Helvetica,sans-serif;letter-spacing:3px;
+    text-transform:uppercase;font-size:11px;color:#ffd35a}
+  .masthead h1{margin:2px 0 4px;font-size:52px;line-height:1;letter-spacing:1px;
+    font-family:'Times New Roman',Georgia,serif;font-weight:700}
+  .masthead .ribbon{font-family:Arial,Helvetica,sans-serif;font-size:12px;
+    color:#dfe7f5;display:flex;justify-content:space-between;max-width:760px;
+    margin:6px auto 0;border-top:1px solid #3a5a94;padding-top:6px;flex-wrap:wrap;gap:6px}
+  .masthead .ribbon b{color:#fff}
+
+  /* Filter */
+  .filter{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--navy);
+    box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .filter .inner{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    padding:8px 16px;max-width:1080px;margin:0 auto}
+  .filter .lbl{font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-right:4px}
+  .chip{font-family:Arial,Helvetica,sans-serif;font-size:12px;cursor:pointer;
+    border:1px solid var(--line);background:#f2efe8;color:var(--ink);
+    padding:4px 10px;border-radius:14px;user-select:none;transition:.15s}
+  .chip:hover{border-color:var(--navy2)}
+  .chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.clear{background:var(--red);color:#fff;border-color:var(--red)}
+
+  section{margin:26px 0}
+  .sechead{font-family:Arial,Helvetica,sans-serif;font-weight:800;text-transform:uppercase;
+    letter-spacing:1px;font-size:15px;color:#fff;padding:7px 12px;display:inline-block;border-radius:3px}
+
+  /* This Week */
+  .thisweek{background:#fff;border:2px solid var(--navy);border-top:8px solid var(--navy);
+    padding:16px 18px;border-radius:4px}
+  .thisweek h2{margin:0 0 8px;font-size:24px;color:var(--navy)}
+  .thisweek .lede{font-size:17px;margin:0 0 10px}
+  .thisweek ul{margin:8px 0 0;padding-left:20px}
+  .thisweek li{margin:4px 0}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border:1px solid var(--line);
+    background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .hero .photo{margin:0}
+  .hero .photo img{width:100%;height:100%;object-fit:cover;display:block;min-height:280px}
+  .hero .body{padding:20px 22px}
+  .hero .tag{display:inline-block;background:var(--red);color:#fff;font-family:Arial,Helvetica,sans-serif;
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 8px;border-radius:3px}
+  .hero h2{margin:10px 0 8px;font-size:30px;line-height:1.15}
+  .hero p{margin:0 0 10px;font-size:16px}
+  .hero .credit{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;color:var(--muted);
+    padding:4px 8px;background:#faf8f3}
+  .meta{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--muted);
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .town-tag{background:#ece7dc;color:#4a4436;padding:2px 7px;border-radius:10px;font-weight:700}
+
+  /* Snapshot */
+  .snapshot{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .snap{background:var(--navy);color:#fff;border-radius:4px;padding:14px;text-align:center}
+  .snap .num{font-size:34px;font-weight:800;line-height:1;color:#ffd35a;font-family:Arial,Helvetica,sans-serif}
+  .snap .cap{font-size:12.5px;margin-top:6px}
+
+  /* Weather */
+  .wx{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+  .wx h2{margin:0 0 2px;font-size:22px;color:var(--navy)}
+  .wx .sub{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--muted);margin:0 0 12px}
+  .wxstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .wxcard{background:linear-gradient(180deg,#eaf1fb,#fff);border:1px solid var(--line);
+    border-radius:6px;padding:10px;text-align:center}
+  .wxcard .day{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:13px;color:var(--navy)}
+  .wxcard .date{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:var(--muted);margin-bottom:6px}
+  .wxcard .ico{font-size:26px;line-height:1;margin:2px 0}
+  .wxcard .hi{font-weight:800;font-size:18px}
+  .wxcard .lo{color:var(--muted);font-size:13px}
+  .wxcard .cond{font-family:Arial,Helvetica,sans-serif;font-size:11px;margin-top:4px;min-height:28px}
+  .wxnote{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;background:var(--alert);
+    border-left:4px solid var(--alert-b);padding:8px 10px;margin-top:12px;border-radius:3px}
+  .wxcap{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:var(--muted);margin-top:8px}
+
+  /* Blocks */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+  .item{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);
+    border-radius:4px;padding:14px 16px;overflow:hidden}
+  .item h3{margin:0 0 6px;font-size:18px;line-height:1.2}
+  .item p{margin:0 0 8px;font-size:15px}
+  .item .cardimg{margin:-14px -16px 12px;position:relative}
+  .item .cardimg img{width:100%;height:180px;object-fit:cover;display:block}
+  .item .cardimg .credit{position:absolute;bottom:0;right:0;background:rgba(0,0,0,.6);color:#fff;
+    font-family:Arial,Helvetica,sans-serif;font-size:9.5px;padding:2px 6px}
+  .src a{font-weight:700}
+  .block.gov .sechead{background:var(--gov-b)} .block.gov .item{border-left-color:var(--gov-b);background:var(--gov)}
+  .block.dev .sechead{background:var(--dev-b)} .block.dev .item{border-left-color:var(--dev-b);background:var(--dev)}
+  .block.safety .sechead{background:var(--safety-b)} .block.safety .item{border-left-color:var(--safety-b);background:var(--safety)}
+  .block.alert .sechead{background:var(--alert-b)} .block.alert .item{border-left-color:var(--alert-b);background:var(--alert)}
+  .block.culture .sechead{background:var(--culture-b)} .block.culture .item{border-left-color:var(--culture-b);background:var(--culture)}
+  .block.civic .sechead{background:var(--civic-b)} .block.civic .item{border-left-color:var(--civic-b);background:var(--civic)}
+  .block.faith .sechead{background:var(--faith-b)} .block.faith .item{border-left-color:var(--faith-b);background:var(--faith)}
+  .block.events .sechead{background:var(--events-b)} .block.events .item{border-left-color:var(--events-b);background:var(--events)}
+
+  /* Source directory */
+  .sources{background:var(--navy);color:#fff;border-radius:4px;padding:18px 20px;margin-top:30px}
+  .sources h2{margin:0 0 10px;font-size:20px;color:#ffd35a}
+  .sources details{border-top:1px solid #2f4f88;padding:8px 0}
+  .sources summary{cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:14px}
+  .sources ul{margin:8px 0 4px;padding-left:18px;columns:2;font-size:13px}
+  .sources li{margin:3px 0;break-inside:avoid}
+  .sources a{color:#cfe0ff}
+
+  footer{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--muted);
+    padding:24px 12px 40px}
+  .hide{display:none !important}
+
+  @media (max-width:760px){
+    .masthead h1{font-size:34px}
+    .hero{grid-template-columns:1fr}
+    .snapshot{grid-template-columns:repeat(2,1fr)}
+    .wxstrip{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr}
+    .sources ul{columns:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="kicker">Your Weekly Digest of the Massachusetts Hilltowns &nbsp;·&nbsp; <a href="https://dmbeaudet.github.io/mill-river-run/" style="color:#ffd35a;text-decoration:underline">live site</a></div>
+  <h1>The Mill River Run</h1>
+  <div class="ribbon">
+    <span><b>Vol. 1</b> · Hilltowns Edition</span>
+    <span>Week of <b>August 17 – 23, 2026</b></span>
+    <span>Williamsburg · Haydenville · Cummington · Worthington · Chesterfield · Conway · Goshen</span>
+  </div>
+</header>
+
+<nav class="filter">
+  <div class="inner">
+    <span class="lbl">Filter by town:</span>
+    <span class="chip" data-town="williamsburg">Williamsburg</span>
+    <span class="chip" data-town="goshen">Goshen</span>
+    <span class="chip" data-town="chesterfield">Chesterfield</span>
+    <span class="chip" data-town="westhampton">Westhampton</span>
+    <span class="chip" data-town="cummington">Cummington</span>
+    <span class="chip" data-town="worthington">Worthington</span>
+    <span class="chip" data-town="conway">Conway</span>
+    <span class="chip" data-town="ashfield">Ashfield</span>
+    <span class="chip" data-town="florence">Florence</span>
+    <span class="chip" data-town="regional">Regional</span>
+    <span class="chip clear" id="showAll">Show all</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- 1. Hilltowns This Week -->
+  <section>
+    <div class="thisweek">
+      <h2>Hilltowns This Week</h2>
+      <p class="lede">A run of state farm grants lands across the hilltowns just as the growing season peaks, sending money to farms in Worthington, Chesterfield, Cummington, Westhampton and Florence for new equipment. A comfortable, low-humidity midweek is on the way before showers return over the weekend, and the 158th Cummington Fair is now just ten days out.</p>
+      <ul>
+        <li><b>Farms cash in:</b> Roughly $2.5M in state agriculture grants reached Massachusetts farms, with hilltown operations winning awards for coolers, no-till gear and a Worthington storage barn.</li>
+        <li><b>Fair countdown:</b> The 158th Cummington Fair runs Aug. 27–30, themed to America's 250th.</li>
+        <li><b>Stage lights:</b> Modest Mouse plays Tree House's Summer Stage Aug. 20; the Indigo Girls headline the Pines Theater Aug. 27–28.</li>
+        <li><b>A Plainfield honor:</b> The town voted to rename its Town Park for Ed and Sandy Morann, "Mr. and Mrs. Plainfield."</li>
+        <li><b>Weather:</b> Sunny and pleasant Tuesday through Friday; a wetter weekend follows.</li>
+      </ul>
+      <div style="margin-top:14px">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meekins_Public_Library,_Williamsburg_MA.jpg?width=600" alt="The Meekins Public Library, a stone library building in Williamsburg, Massachusetts" style="width:100%;height:220px;object-fit:cover;border-radius:4px;display:block">
+        <span style="font-family:Arial,Helvetica,sans-serif;font-size:10px;color:var(--muted)">Meekins Public Library, Williamsburg · Wikimedia Commons</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Lead Story hero -->
+  <section>
+    <div class="hero" data-towns="worthington chesterfield cummington westhampton florence regional" data-hero>
+      <div class="photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chesterfield_Gorge,_West_Chesterfield_MA.jpg?width=600" alt="The Chesterfield Gorge on the East Branch of the Westfield River in West Chesterfield, Massachusetts">
+      </div>
+      <div class="body">
+        <span class="tag">Lead Story · Regional</span>
+        <h2>State Grants Flow to Hilltown Farms for Coolers, No-Till Gear and a New Barn</h2>
+        <p>A fresh round of Massachusetts Department of Agricultural Resources grants — about $2.5 million statewide, including $584,150 for Hampshire County and $708,000 for Franklin County — is helping hilltown farms modernize as they navigate an unpredictable climate and market. The largest local award, $90,000, goes to White Rock Farm in Worthington for a hay-and-equipment storage building.</p>
+        <p>Smaller grants ripple across the hills: Keshtyar Seed in Chesterfield and Cure For Boredom in Cummington are adding walk-in coolers, Outlook Farm and the Parsons family farm in Westhampton picked up a stone burier and a mower-wrapper, and Flowerwork Farm in Florence gained cooler and workspace upgrades. Several valley farms are also buying no-till planters and drills to protect soil health.</p>
+        <div class="meta"><span class="town-tag">Regional</span> <span class="src">Sources: <a href="https://gazettenet.com/2026/08/17/hampshire-franklin-county-farms-share-millions-in-state-grants-for-new-equipment/">Daily Hampshire Gazette</a> · <a href="https://www.worthington-ma.us/">worthington-ma.us</a></span></div>
+      </div>
+      <span class="credit">Chesterfield Gorge, West Chesterfield MA · Wikimedia Commons</span>
+    </div>
+  </section>
+
+  <!-- 3. By the Numbers -->
+  <section class="snapshot">
+    <div class="snap"><div class="num">$2.5M</div><div class="cap">State ag grants awarded to Massachusetts farms this round</div></div>
+    <div class="snap"><div class="num">$584K</div><div class="cap">Share flowing to Hampshire County farms</div></div>
+    <div class="snap"><div class="num">$90K</div><div class="cap">White Rock Farm (Worthington) storage-building grant</div></div>
+    <div class="snap"><div class="num">158th</div><div class="cap">Cummington Fair, running Aug. 27–30</div></div>
+  </section>
+
+  <!-- 4. Weather -->
+  <section>
+    <div class="wx">
+      <h2>10-Day Weather Outlook</h2>
+      <p class="sub">Williamsburg, MA · from the National Weather Service (Boston/Norton), issued 1:49 p.m. EDT Aug. 17, 2026</p>
+      <div class="wxstrip">
+        <div class="wxcard"><div class="day">Monday</div><div class="date">Aug 17</div><div class="ico">🌦️</div><div class="hi">75°</div><div class="lo">65°</div><div class="cond">Mostly cloudy; slight chance of a p.m. storm · 20%</div></div>
+        <div class="wxcard"><div class="day">Tuesday</div><div class="date">Aug 18</div><div class="ico">⛅</div><div class="hi">82°</div><div class="lo">60°</div><div class="cond">Patchy morning fog, then mostly sunny</div></div>
+        <div class="wxcard"><div class="day">Wednesday</div><div class="date">Aug 19</div><div class="ico">☀️</div><div class="hi">84°</div><div class="lo">62°</div><div class="cond">Sunny and warm</div></div>
+        <div class="wxcard"><div class="day">Thursday</div><div class="date">Aug 20</div><div class="ico">🌦️</div><div class="hi">81°</div><div class="lo">58°</div><div class="cond">Mostly sunny; late showers possible · 30%</div></div>
+        <div class="wxcard"><div class="day">Friday</div><div class="date">Aug 21</div><div class="ico">☀️</div><div class="hi">81°</div><div class="lo">59°</div><div class="cond">Mostly sunny and mild</div></div>
+      </div>
+      <div class="wxnote"><b>Days 6–10 (Aug 22–26):</b> The pleasant stretch breaks down over the weekend, with a chance of showers Saturday (near 40%) and showers likely Sunday (around 60%) as highs slip to the upper 70s. Drier, seasonable weather looks to return by early next week.</div>
+      <p class="wxcap">Live forecast: <a href="https://forecast.weather.gov/MapClick.php?lat=42.3996&lon=-72.7183">National Weather Service — Williamsburg point forecast</a>. Always check the live link before heading out.</p>
+    </div>
+  </section>
+
+  <!-- 5. Town Government & Meetings -->
+  <section class="block gov">
+    <span class="sechead">Town Government &amp; Meetings</span>
+    <div class="grid">
+      <div class="item" data-towns="williamsburg">
+        <div class="cardimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Old_Town_Hall,_Williamsburg_MA.jpg?width=600" alt="The Old Town Hall building in Williamsburg, Massachusetts"><span class="credit">Williamsburg · Wikimedia Commons</span></div>
+        <h3>Williamsburg Still Hiring at Town Hall</h3>
+        <p>The town continues to seek applicants for part-time administrative help, including support roles tied to the Select Board and Police Department. Position details and application steps are posted to the town news page.</p>
+        <p class="src"><span class="town-tag">Williamsburg</span> <a href="https://www.burgy.org/news">burgy.org — News</a></p>
+      </div>
+      <div class="item" data-towns="chesterfield">
+        <h3>Chesterfield Master Plan Nears a Public Forum</h3>
+        <p>Work on Chesterfield's long-term master plan is moving toward a fall public-engagement session, expected around October, that will fold in resident input alongside decisions on town offices and a proposed cell tower.</p>
+        <p class="src"><span class="town-tag">Chesterfield</span> <a href="https://www.townofchesterfieldma.com/">townofchesterfieldma.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Development, DPW & Infrastructure -->
+  <section class="block dev">
+    <span class="sechead">Development, DPW &amp; Infrastructure</span>
+    <div class="grid">
+      <div class="item" data-towns="worthington">
+        <div class="cardimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Town_Hall,_Worthington_Center_MA.jpg?width=600" alt="The town hall at Worthington Center, Massachusetts"><span class="credit">Worthington Center · Wikimedia Commons</span></div>
+        <h3>Worthington Clears Roadside Trees for Drainage</h3>
+        <p>Worthington is continuing to remove marked trees along Lindsay Hill Road to improve drainage and make year-round road maintenance easier. Trees flagged for removal — ranging from a couple of inches to more than two feet across — were marked in white paint.</p>
+        <p class="src"><span class="town-tag">Worthington</span> <a href="https://gazettenet.com/2026/08/01/hilltown-digest-cummington-looking-for-full-time-police-officer/">Daily Hampshire Gazette</a></p>
+      </div>
+      <div class="item" data-towns="chesterfield">
+        <h3>Chesterfield Weighs a $7M–$10M Public-Safety Fix</h3>
+        <p>After years of false starts, officials are narrowing at least five scenarios to replace the town's asbestos-plagued former-school offices and its cramped 1954 fire station. Options range from rebuilding on Main Road to repurposing a North Road house and barn, with public input still being gathered.</p>
+        <p class="src"><span class="town-tag">Chesterfield</span> <a href="https://gazettenet.com/2026/07/31/chesterfield-weighs-options-for-new-offices-fire-station/">Daily Hampshire Gazette</a></p>
+      </div>
+      <div class="item" data-towns="chesterfield">
+        <h3>Verizon Cell Tower Under Review in Chesterfield</h3>
+        <p>The Planning Board is still reviewing a special-permit application from SBA, on behalf of Verizon, for a cell tower at 52 Bofat Hill Road — one of several land-use questions the board is weighing as it advances the town's master plan.</p>
+        <p class="src"><span class="town-tag">Chesterfield</span> <a href="https://gazettenet.com/2026/08/01/hilltown-digest-cummington-looking-for-full-time-police-officer/">Daily Hampshire Gazette</a></p>
+      </div>
+      <div class="item" data-towns="worthington westhampton regional">
+        <h3>Grant Dollars Head Into Soil-Health Equipment</h3>
+        <p>Beyond coolers and storage, several area farms are using the new state grants for reduced-tillage tools — no-till planters and drills, strip tillers and stone buriers — aimed at protecting soil and cutting erosion. Westhampton's Outlook Farm and the Parsons family farm are among local recipients.</p>
+        <p class="src"><span class="town-tag">Regional</span> <a href="https://gazettenet.com/2026/08/17/hampshire-franklin-county-farms-share-millions-in-state-grants-for-new-equipment/">Daily Hampshire Gazette</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Public Safety -->
+  <section class="block safety">
+    <span class="sechead">Public Safety — Police &amp; Fire</span>
+    <div class="grid">
+      <div class="item" data-towns="cummington">
+        <h3>Cummington Still Recruiting a Full-Time Officer</h3>
+        <p>Police Chief William Bissell, who took the helm in the spring, continues to look for a full-time officer. Candidates must be 21 or older, hold a valid license and diploma, and be willing to keep permanent residency within 15 miles of town; the post stays open until filled.</p>
+        <p class="src"><span class="town-tag">Cummington</span> <a href="https://gazettenet.com/2026/08/01/hilltown-digest-cummington-looking-for-full-time-police-officer/">Daily Hampshire Gazette</a></p>
+      </div>
+      <div class="item" data-towns="worthington">
+        <h3>Worthington Fire Offers Driveway Markers</h3>
+        <p>Worthington Fire &amp; Rescue will install reflective driveway number signs for residents who lack one, helping crews find the right address quickly on emergency calls. Residents can call the department to reserve a marker.</p>
+        <p class="src"><span class="town-tag">Worthington</span> <a href="https://www.worthington-ma.us/">worthington-ma.us</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Utility & Weather Alerts -->
+  <section class="block alert">
+    <span class="sechead">Utility &amp; Weather Alerts</span>
+    <div class="grid">
+      <div class="item" data-towns="regional">
+        <h3>No Active Warnings; Wetter Weekend Ahead</h3>
+        <p>As of publication, the National Weather Service had no watches or warnings posted for western Hampshire County. Enjoy the dry midweek, but keep the Eversource outage map handy as showers and a chance of thunderstorms return this weekend.</p>
+        <p class="src"><span class="town-tag">Regional</span> <a href="https://poweroutage.us/area/state/massachusetts">PowerOutage.us</a> · <a href="https://outagemap.eversource.com/external/default.html">Eversource</a></p>
+      </div>
+      <div class="item" data-towns="regional">
+        <h3>Mosquito Season at Its Peak</h3>
+        <p>Boards of health across the hilltowns continue to flag Eastern Equine Encephalitis and West Nile virus, which peak in the region from late summer into fall. With no treatment for EEE, officials urge residents to limit dusk-and-dawn exposure, cover up, and use EPA-registered repellent.</p>
+        <p class="src"><span class="town-tag">Regional</span> <a href="https://conwayma.gov/g/42/Board-of-Health">Conway Board of Health</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Cultural Events -->
+  <section class="block culture">
+    <span class="sechead">Cultural Events — Next 2 Weeks</span>
+    <div class="grid">
+      <div class="item" data-towns="cummington">
+        <h3>"Courage in Cummington" Enters Its Final Saturdays</h3>
+        <p>The town's exhibit on the roughly 40 European refugees sheltered on Main Street during World War II is open Saturdays from 2 to 5 p.m. through Aug. 29 at The Old Parsonage, 38 Main St., with the neighboring Kingman Tavern museum open the same hours.</p>
+        <p class="src"><span class="town-tag">Cummington</span> <a href="https://gazettenet.com/2026/08/09/cummington-exhibit-revisits-towns-role-as-wwii-refugee-haven/">Daily Hampshire Gazette</a></p>
+      </div>
+      <div class="item" data-towns="florence regional">
+        <h3>Transperformance &amp; Indigo Girls at the Pines</h3>
+        <p>Look Park's open-air Pines Theater in Florence hosts the community favorite Transperformance — this year's "Moonage Daydream: A Look to Space" — on Tuesday, Aug. 18. Folk-rock duo the Indigo Girls then headline two nights, Aug. 27 and 28, at 7 p.m. (Lucy Wainwright Roche opens Aug. 27).</p>
+        <p class="src"><span class="town-tag">Florence</span> <a href="https://dspshows.com/venues/pines-theater/">Pines Theater · DSP Shows</a></p>
+      </div>
+      <div class="item" data-towns="regional">
+        <h3>Modest Mouse at Tree House Summer Stage</h3>
+        <p>The open-air Summer Stage series at Tree House Brewing in South Deerfield rolls on with indie-rock mainstays Modest Mouse on Thursday, Aug. 20 at 7 p.m. Check the venue calendar for the rest of the late-summer lineup and gate times.</p>
+        <p class="src"><span class="town-tag">Regional</span> <a href="https://treehousebrew.com/live-music-and-events">Tree House Brewing</a></p>
+      </div>
+      <div class="item" data-towns="ashfield">
+        <h3>Ashfield FilmFest Turns the Town Into "Hillywood"</h3>
+        <p>The 18th annual Ashfield FilmFest lights up Ashfield Town Hall on Sept. 18–19, screening short films with a western-Massachusetts connection. New this year is the Hillywood Award, a $500 cash prize for the best film by a female filmmaker.</p>
+        <p class="src"><span class="town-tag">Ashfield</span> <a href="https://www.ashfieldfilmfest.org/">Ashfield FilmFest</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Granges, Clubs & Youth Groups -->
+  <section class="block civic">
+    <span class="sechead">Granges, Clubs &amp; Youth Groups</span>
+    <div class="grid">
+      <div class="item" data-towns="cummington">
+        <h3>158th Cummington Fair Takes Shape</h3>
+        <p>One of the hilltowns' signature traditions returns Aug. 27–30 at the historic Cummington Fairgrounds, with this year's program themed to America's 250th birthday. Expect livestock and dairy shows, ox and horse draws, a demolition derby, a midway and live music; adult admission is $12, children $5, and under-6 free.</p>
+        <p class="src"><span class="town-tag">Cummington</span> <a href="https://www.facebook.com/CummingtonFair/">Cummington Fair</a></p>
+      </div>
+      <div class="item" data-towns="cummington">
+        <h3>Kingman Tavern Open for the Season</h3>
+        <p>Tied to the refugee exhibit, the Cummington Historical Commission's Kingman Tavern museum is open Saturdays from 2 to 5 p.m., where visitors can browse glass-encased miniatures of old town life and life-sized scenes around a replica general store and post office.</p>
+        <p class="src"><span class="town-tag">Cummington</span> <a href="https://cummingtonhistoricalcommission.weebly.com/">Cummington Historical Commission</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Faith & Religious Life -->
+  <section class="block faith">
+    <span class="sechead">Faith &amp; Religious Life</span>
+    <div class="grid">
+      <div class="item" data-towns="williamsburg">
+        <h3>Summer Worship in the Villages</h3>
+        <p>The hilltowns' historic meetinghouses keep their summer rhythms, with the Haydenville and Williamsburg Congregational churches holding regular Sunday services. Bulletins and calendars list the season's suppers, music and community gatherings.</p>
+        <p class="src"><span class="town-tag">Williamsburg</span> <a href="https://www.burgy.org/about-town/pages/churches">burgy.org — Churches</a></p>
+      </div>
+      <div class="item" data-towns="cummington">
+        <h3>The Story Behind Cummington's Wartime Refuge</h3>
+        <p>Cummington's WWII hostel grew out of its Congregational church tradition. The Rev. Carl Sangree, the town's minister and a World War I conscientious objector, organized the Main Street refuge after concluding he could not stop the war but could help its refugees — a "mop against a flood," as he called it, that gave dozens of exiles a new start.</p>
+        <p class="src"><span class="town-tag">Cummington</span> <a href="https://gazettenet.com/2026/08/09/cummington-exhibit-revisits-towns-role-as-wwii-refugee-haven/">Daily Hampshire Gazette</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Events & Community -->
+  <section class="block events">
+    <span class="sechead">Events &amp; Community</span>
+    <div class="grid">
+      <div class="item" data-towns="regional">
+        <h3>Plainfield Names Its Park for "Mr. and Mrs. Plainfield"</h3>
+        <p>Plainfield's Select Board voted unanimously this month to rename the Town Park on North Central Street for Ed and Sandy Morann, honoring more than a half-century of service — Ed as a longtime police chief, Sandy on the Recreation Committee since 1973. A plaque presentation is set for the Sept. 6 Firefighters Bar-B-Que.</p>
+        <p class="src"><span class="town-tag">Regional</span> <a href="https://gazettenet.com/2026/08/17/an-honor-for-mr-and-mrs-plainfield-town-names-park-after-ed-and-sandy-morann/">Daily Hampshire Gazette</a></p>
+      </div>
+      <div class="item" data-towns="conway">
+        <h3>Senior Citizens Day in the Park</h3>
+        <p>Conway's Council on Aging invites all ages to mark National Senior Citizens Day on Saturday, Aug. 22 from 1 to 3:30 p.m. at Veterans Memorial Park, with light refreshments and music from Lindsey and the Llamas.</p>
+        <p class="src"><span class="town-tag">Conway</span> <a href="https://conwayma.gov/files/Conway-Currents-2026-08.pdf">Conway Currents</a></p>
+      </div>
+      <div class="item" data-towns="conway">
+        <h3>Library Story Walk &amp; Extra Summer Hours</h3>
+        <p>Conway's Field Memorial Library keeps its extra Thursday morning hours (9 a.m.–noon) through August, and its monthly Story Walk goes up at Veterans Memorial Park Aug. 21–24 with take-along activity kits for families.</p>
+        <p class="src"><span class="town-tag">Conway</span> <a href="https://fieldmemoriallibrary.org/">Field Memorial Library</a></p>
+      </div>
+      <div class="item" data-towns="conway">
+        <h3>Festival of the Hills Calls for Artists &amp; Bakers</h3>
+        <p>Conway's Festival of the Hills is inviting local artists to enter up to five pieces for its Oct. 4 exhibition at the library and is gathering bakers for the Oct. 3 bake sale that benefits the festival's scholarship fund.</p>
+        <p class="src"><span class="town-tag">Conway</span> <a href="https://festivalofthehills.com/">Festival of the Hills</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Source Directory -->
+  <section class="sources">
+    <h2>Source Directory</h2>
+    <details open>
+      <summary>Town governments &amp; official sites</summary>
+      <ul>
+        <li><a href="https://www.burgy.org/">Williamsburg / Haydenville — burgy.org</a></li>
+        <li><a href="https://goshen-ma.us/">Goshen — goshen-ma.us</a></li>
+        <li><a href="https://www.townofchesterfieldma.com/">Chesterfield</a></li>
+        <li><a href="https://www.westhamptonma.gov/">Westhampton</a></li>
+        <li><a href="https://www.cummington-ma.gov/">Cummington</a></li>
+        <li><a href="https://www.worthington-ma.us/">Worthington</a></li>
+        <li><a href="https://conwayma.gov/">Conway</a></li>
+        <li><a href="https://ashfield.org/">Ashfield</a></li>
+        <li><a href="https://www.florencemass.com/">Florence</a> · <a href="https://northamptonma.gov/">Northampton</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>News outlets</summary>
+      <ul>
+        <li><a href="https://gazettenet.com/tag/hilltowns/">Daily Hampshire Gazette — Hilltowns</a></li>
+        <li><a href="https://www.recorder.com/">Greenfield Recorder</a></li>
+        <li><a href="https://www.westernmassnews.com/news/">Western Mass News</a></li>
+        <li><a href="https://www.wwlp.com/news/hampshire-county/">WWLP 22News — Hampshire County</a></li>
+        <li><a href="https://www.masslive.com/">MassLive</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Newsletters &amp; community calendars</summary>
+      <ul>
+        <li><a href="https://conwayma.gov/g/67/Newsletter-Committee-Conway-Currents">Conway Currents (monthly PDF)</a></li>
+        <li><a href="https://hilltownfamilies.org/">Hilltown Families</a></li>
+        <li><a href="https://northernhilltownscoas.org/">Northern Hilltowns Councils on Aging</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Cultural calendars &amp; music venues</summary>
+      <ul>
+        <li><a href="https://lookpark.org/pines-theater/">Pines Theater at Look Park</a> · <a href="https://dspshows.com/">DSP Shows</a></li>
+        <li><a href="https://treehousebrew.com/live-music-and-events">Tree House Brewing Summer Stage</a></li>
+        <li><a href="https://www.facebook.com/CummingtonFair/">Cummington Fair</a></li>
+        <li><a href="https://www.ashfieldfilmfest.org/">Ashfield FilmFest</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Civic, youth &amp; faith organizations</summary>
+      <ul>
+        <li><a href="https://burgygrange.weebly.com/">Williamsburg Grange</a></li>
+        <li><a href="https://ag.umass.edu/">UMass Extension 4-H</a></li>
+        <li><a href="https://cummingtonhistoricalcommission.weebly.com/">Cummington Historical Commission</a></li>
+        <li><a href="https://haydenvillechurch.org/">Haydenville Congregational Church</a></li>
+        <li><a href="https://burgychurch.org/">Williamsburg Congregational Church</a></li>
+        <li><a href="https://goshen.church/">Goshen Church</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Utilities &amp; weather</summary>
+      <ul>
+        <li><a href="https://forecast.weather.gov/MapClick.php?lat=42.3996&lon=-72.7183">NWS — Williamsburg forecast</a></li>
+        <li><a href="https://outagemap.eversource.com/external/default.html">Eversource outage map</a></li>
+        <li><a href="https://poweroutage.us/area/state/massachusetts">PowerOutage.us — Massachusetts</a></li>
+      </ul>
+    </details>
+  </section>
+
+</div>
+
+<footer>
+  The Mill River Run · Hilltowns Weekly Digest · Compiled August 17, 2026<br>
+  A community news roundup for the Massachusetts hilltowns. Every item independently rewritten; follow the source links for full reporting.
+</footer>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip[data-town]');
+  var showAll = document.getElementById('showAll');
+  var cards = document.querySelectorAll('[data-towns]');
+  var selected = new Set();
+
+  function apply(){
+    if(selected.size === 0){
+      cards.forEach(function(c){ c.classList.remove('hide'); });
+      return;
+    }
+    cards.forEach(function(c){
+      var towns = (c.getAttribute('data-towns') || '').split(/\s+/);
+      var match = towns.some(function(t){ return selected.has(t); });
+      c.classList.toggle('hide', !match);
+    });
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var town = chip.getAttribute('data-town');
+      if(selected.has(town)){ selected.delete(town); chip.classList.remove('active'); }
+      else { selected.add(town); chip.classList.add('active'); }
+      apply();
+    });
+  });
+
+  showAll.addEventListener('click', function(){
+    selected.clear();
+    chips.forEach(function(c){ c.classList.remove('active'); });
+    apply();
+  });
+})();
+</script>
+
+</body>
+</html>
